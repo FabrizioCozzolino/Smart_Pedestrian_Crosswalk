@@ -11,7 +11,7 @@ class TestSmartCrosswalk(unittest.TestCase):
     def setUp(self):
         self.crosswalk = SmartCrosswalk()
 
-    @patch_object(GPIO, "output")
+    @patch.object(GPIO, "output")
     def test_led_om(self, mock_output):
         self.crosswalk.set_beacon(True)
         self.assertTrue(self.crosswalk.beacon_on)

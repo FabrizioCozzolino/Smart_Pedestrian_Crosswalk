@@ -10,11 +10,13 @@ def main():
 
     try:
         while True:
-            crosswalk.set_beacon(True)
-            time.sleep(2)
+            presence = crosswalk.check_pedestrian_presence()
+            if presence:
+                print("someone is here")
+            else:
+                print("someone is not here")
 
-            crosswalk.set_beacon(False)
-            time.sleep(1)
+
     except KeyboardInterrupt:
         print("\nShutting down Smart Crosswalk safely...")
     finally:
